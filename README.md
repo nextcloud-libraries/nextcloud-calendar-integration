@@ -85,31 +85,29 @@ registration.unregister()
 
 ### Implemented
 
-| Feature                                  | API                            |
-| ---------------------------------------- | ------------------------------ |
-| Register extensions for the event editor | `registerEventEditorExtension` |
-| Add own fields to the event editor       | `addCustomField`               |
-| Follow how the event editor is shown     | `view`, `onViewChange`         |
-| Know how the user may change the event   | `access`                       |
-| Update the event before it is saved      | `onSave`                       |
-| Set custom properties of the event       | `setProperty`                  |
+| Feature                                                 | API                                        |
+| ------------------------------------------------------- | ------------------------------------------ |
+| Register extensions for the event editor                | `registerEventEditorExtension`             |
+| Add own fields to the event editor                      | `addCustomField`                           |
+| Order and place own fields, e.g. in the side column     | `order`, `placement` of `addCustomField`   |
+| Add checkboxes to the menu of each attendee             | `addAttendeeAction`                        |
+| Follow how the event editor is shown                    | `view`, `onViewChange`                     |
+| Know how the user may change the event                  | `access`                                   |
+| Update the event before it is saved                     | `onSave`                                   |
+| Know which occurrences are saved, e.g. the whole series | `scope` passed to the callback of `onSave` |
+| Read and set exposed properties of the event            | `getProperty`, `setProperty`               |
+| Follow changes of exposed properties                    | `onPropertyChange`                         |
 
 > [!NOTE]
-> Custom properties are the non-standard iCalendar properties whose names start with `X-`, e.g. `X-MYAPP-VALUE`.
-> Extensions can currently only set these, with text values.
-> Properties starting with `X-NC-` are currently also reserved for Nextcloud and cannot be set.
-> Standard properties, e.g. `LOCATION` or `DESCRIPTION`, cannot be set either.
-
-### Upcoming
-
-- Read the values of properties
-- Subscribe to changes of property values
-- Read, set and subscribe to standard properties, e.g. `LOCATION`, and Nextcloud properties starting with `X-NC-`
-- Add custom options for attendees, e.g. to make an attendee a co-organizer
-  and more places in the event editor, such as the sidebar
-- Know what is being edited, i.e. a single occurrence, the whole series, or this and all future occurrences
-- More control over the position of fields, e.g. their order
-- Hide or replace built-in fields of the event editor
+> Extensions can currently only access these exposed properties, with text values:
+>
+> - `SUMMARY`, `LOCATION` and `DESCRIPTION`, which the event editor manages.
+>   Setting them changes them in the editor, as if the user changed them.
+>   `SUMMARY` and `LOCATION` can only be set with `full` access, `DESCRIPTION` with `respond` access as well.
+> - Custom properties, the non-standard iCalendar properties whose names start with `X-`, e.g. `X-MYAPP-VALUE`.
+>   Properties starting with `X-NC-` are reserved for Nextcloud and cannot be accessed.
+>
+> Other properties cannot be accessed yet.
 
 ### Under consideration
 
@@ -123,6 +121,8 @@ Ideas that might come later, and might still change or be dropped.
 - Read and set property parameters, e.g. `CN` or `ROLE` of an attendee
 - Read and set sub-components, e.g. alarms (`VALARM`)
 - Read information about the calendar of the event, e.g. its ID and name
+- Hide or replace built-in fields of the event editor
+- Support accessing more property values
 
 ## License
 
