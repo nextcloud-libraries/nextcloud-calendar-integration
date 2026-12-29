@@ -17,6 +17,24 @@ export interface EventEditorExtensionId {
 }
 
 /**
+ * Options of {@link EventEditorExtensionContext.onDispose}.
+ */
+export interface OnDisposeOptions {
+	/** Called when the extension is disposed */
+	callback: () => void
+}
+
+/**
+ * Result of {@link EventEditorExtensionContext.onDispose}: the subscription of the callback.
+ */
+export interface OnDisposeResult {
+	/**
+	 * Stop calling the callback. Calling it more than once does nothing.
+	 */
+	unsubscribe(): void
+}
+
+/**
  * Context passed to {@link EventEditorExtension.setup}: the event and editor the extension is set up in.
  */
 export interface EventEditorExtensionContext {
@@ -24,6 +42,16 @@ export interface EventEditorExtensionContext {
 	readonly event: EventEditorEvent
 	/** The editor the event is edited in */
 	readonly editor: EventEditor
+
+	/**
+	 * Register a callback to clean up what the extension set up, e.g. to unmount a Vue app.
+	 *
+	 * Called when the extension is no longer used, e.g. because the editor was closed or the extension was unregistered.
+	 *
+	 * @param options - The callback to register
+	 * @return The subscription of the callback
+	 */
+	onDispose(options: OnDisposeOptions): OnDisposeResult
 }
 
 /**
