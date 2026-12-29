@@ -97,6 +97,7 @@ registration.unregister()
 | Know which occurrences are saved, e.g. the whole series | `scope` passed to the callback of `onSave` |
 | Read and set exposed properties of the event            | `getProperty`, `setProperty`               |
 | Follow changes of exposed properties                    | `onPropertyChange`                         |
+| Clean up when the event editor is closed                | `onDispose`                                |
 
 > [!NOTE]
 > Extensions can currently only access these exposed properties, with text values:
@@ -114,7 +115,6 @@ registration.unregister()
 Ideas that might come later, and might still change or be dropped.
 
 - Async setup of extensions
-- Hooks when the event editor is closed
 - Set property values of other types than text, e.g. dates
 - Remove properties
 - Read and set properties with several values, e.g. `CATEGORIES`
